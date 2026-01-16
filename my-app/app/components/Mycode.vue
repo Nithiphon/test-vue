@@ -30,8 +30,16 @@ const vueCode = ref(`<template>
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
+
 const count = ref(0)
+
+const countClass = computed(() =>{
+    return {
+        'text-success': count.value % 2 === 0,
+        'text-danger': count.value % 2 !== 0
+    }
+})
 <\/script>`)
 
 useHead({
